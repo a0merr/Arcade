@@ -109,6 +109,10 @@ def run(high_score=0):
         border_color = [C_BORDER, FG["bgreen"], FG["byellow"], FG["bred"]][min(level-1, 3) // 3]
         draw_box(board_row, board_col, BOARD_H + 2, BOARD_PX, "TETRIS", border_color)
 
+        # Blank the well first, or a moving piece leaves a trail behind it
+        for r in range(BOARD_H):
+            put(board_row + 1 + r, board_col + 1, EMPTY * BOARD_W)
+
         # Ghost piece — dotted, same fg color as piece
         gr = _ghost_row(board, piece)
         gp = {'kind': piece['kind'], 'rot': piece['rot'], 'row': gr, 'col': piece['col']}
@@ -157,16 +161,12 @@ def run(high_score=0):
             if board_row + 19 + r < sh and panel_col + 3 + c * 2 + 1 < sw:
                 put(board_row + 19 + r, panel_col + 3 + c * 2, CELL, nxt_bg, bold=True)
 
-        # Controls
-        put(board_row + 16, panel_col + 1, " NEXT:", C_TITLE, bold=True)
         buf_flush()
 
     def draw_controls(panel_col, board_row):
         put(board_row + 16, panel_col + 1, " NEXT:  ", C_TITLE, bold=True)
 
     def full_redraw(board, piece, nxt, score, lc, level):
-        for r in range(1, BOARD_H + 1):
-            put(board_row + r, board_col + 1, EMPTY * BOARD_W)
         # Clear next piece preview area
         for r in range(19, 23):
             if board_row + r < sh:

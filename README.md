@@ -10,6 +10,8 @@ A collection of retro-style classic games playable directly in your terminal —
   |_| |_____|_| \_\_|  |_|___|_| \_/_/   \_\_____|
 ```
 
+![Tetris in the terminal: pieces falling into place with a ghost outline, next-piece preview, score and level](docs/tetris.gif)
+
 ---
 
 ## 🎮 Games
@@ -34,8 +36,8 @@ A collection of retro-style classic games playable directly in your terminal —
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/YourUsername/terminal-arcade.git
-cd terminal-arcade
+git clone https://github.com/a0merr/Arcade.git
+cd Arcade
 ```
 
 ### 2. Run the arcade
